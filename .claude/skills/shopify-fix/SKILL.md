@@ -30,8 +30,8 @@ Examples:
 ## Important Notes
 
 - **No sync gate** — you're fixing something already on disk, sync not required
-- Verifier reads `.omc/plans/PLAN.md` to know which files were last changed
-- If no PLAN.md exists, include the filename(s) in your description
+- Verifier reads `.omc/plans/LATEST-<sessionId>` to find **this session's** most recent plan file (not another session's). It then reads that `PLAN-<sessionId>.md` for file context.
+- If no plan exists for this session, include the filename(s) in your description so the verifier knows what to inspect
 - Typography violations found during inspection are treated as issues to fix
 
 ## Flow
@@ -57,9 +57,9 @@ shopify-verifier
 
 ## Execution Instructions
 
-When this skill is triggered:
+When this skill is triggered. **Pass the current Claude Code session ID (short 8-char prefix) to each agent**:
 
-1. Invoke `shopify-verifier` with: (a) the user's problem description, (b) instruction to read `.omc/plans/PLAN.md` for context on which files were last changed
-2. After verifier produces its fix list, invoke `shopify-executor` with those specific fix instructions
-3. After executor responds, invoke `shopify-verifier` again to re-check
+1. Invoke `shopify-verifier` with: (a) `sessionId: <8-char-prefix>`, (b) the user's problem description, (c) instruction to read `.omc/plans/LATEST-<sessionId>` → then read the plan filename it contains
+2. After verifier produces its fix list, invoke `shopify-executor` with `sessionId: <8-char-prefix>` and those specific fix instructions
+3. After executor responds, invoke `shopify-verifier` again with `sessionId: <8-char-prefix>` to re-check
 4. Report the final verification status to the user

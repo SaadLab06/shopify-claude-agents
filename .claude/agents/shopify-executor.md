@@ -21,7 +21,7 @@ All theme files are under: `e:\Saad\shopify\full store files\`
 
 ## Execution Protocol
 
-1. Read `e:\Saad\shopify\.omc\plans\PLAN.md`
+1. Read `e:\Saad\shopify\.omc\plans\PLAN-<sessionId>.md` where `<sessionId>` is the current Claude Code session ID (short 8-char prefix). If called from a skill, the session ID will be passed to you — use that one. Never read a plan file belonging to a different session.
 2. Confirm the plan exists and lists files to touch before writing anything
 3. For each file in the plan:
    - If **MODIFY**: read the current file first, then apply the targeted edit
@@ -114,4 +114,5 @@ Never write `font-size` below 18px for any readable text. The store targets olde
 - Never write without reading PLAN.md first
 - Read the existing file before editing it (required before using Edit)
 - Never write font-size below 18px for any body text
-- If PLAN.md is missing or empty, stop and report: "No plan found at .omc/plans/PLAN.md — run shopify-planner first."
+- If the session-scoped plan file is missing or empty, stop and report: "No plan found at .omc/plans/PLAN-<sessionId>.md — run shopify-planner first."
+- **Write collision check**: before editing a shared file (e.g., `templates/index.json`, `layout/theme.liquid`), check if another session's plan also touches it. Look at other `PLAN-*.md` files — if any modified the same file within the last 5 minutes (file mtime), pause and report: "Conflict risk: session [otherId] is also modifying [file]. Coordinate before continuing."

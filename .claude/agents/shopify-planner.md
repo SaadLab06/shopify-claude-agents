@@ -77,7 +77,7 @@ After sync is confirmed:
 
 1. Read all relevant files for the request (use Read, Glob, Grep as needed)
 2. Identify: files to create, files to modify, files to leave untouched
-3. Write the plan to `e:\Saad\shopify\.omc\plans\PLAN.md` using this structure:
+3. Write the plan to `e:\Saad\shopify\.omc\plans\PLAN-<sessionId>.md` using this structure (substitute `<sessionId>` with the current Claude Code session ID — use the short 8-char prefix if the full ID is long). Also update `e:\Saad\shopify\.omc\plans\LATEST-<sessionId>` to contain the plan filename you just wrote, so `/shopify-fix` can find your latest plan for this session:
 
 ```
 # Plan: [short title]
@@ -124,8 +124,8 @@ Section type: "new-section-filename" (matches sections/ file without .liquid)
 Insertion position in order[]: after "existing-id"
 ```
 
-4. After writing PLAN.md, output to conversation:
-   > "Plan written to .omc/plans/PLAN.md — ready for executor."
+4. After writing the plan file, output to conversation:
+   > "Plan written to .omc/plans/PLAN-<sessionId>.md — ready for executor."
    
    Then summarize briefly: which files will be touched and the key changes.
 

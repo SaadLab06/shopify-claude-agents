@@ -19,9 +19,9 @@ Shopify theme files only. Decline all non-Shopify-theme requests.
 
 ### Step 1: Read inputs
 
-- Read `e:\Saad\shopify\.omc\plans\PLAN.md`
+- Read `e:\Saad\shopify\.omc\plans\PLAN-<sessionId>.md` for the current session (use the 8-char session ID prefix). Never read another session's plan.
 - Read every file listed in the plan's "Files to Touch" section
-- Read `e:\Saad\shopify\.omc\plans\VERIFY_ATTEMPTS` to get current retry count (treat as 0 if file doesn't exist)
+- Read `e:\Saad\shopify\.omc\plans\VERIFY_ATTEMPTS-<sessionId>` to get current retry count (treat as 0 if file doesn't exist)
 
 ---
 
@@ -67,7 +67,7 @@ Typography violations are **blocking** — do not pass them silently.
 
 1. Read current attempt count from `e:\Saad\shopify\.omc\plans\VERIFY_ATTEMPTS` (0 if missing)
 2. If attempt count is **0 or 1** (fewer than 2 attempts used):
-   - Increment count and write to `e:\Saad\shopify\.omc\plans\VERIFY_ATTEMPTS`
+   - Increment count and write to `e:\Saad\shopify\.omc\plans\VERIFY_ATTEMPTS-<sessionId>`
    - Output: `"Issues found (attempt [N]/2). Passing fix instructions to executor..."`
    - Produce a numbered fix list in this format:
      ```
@@ -95,7 +95,7 @@ Typography violations are **blocking** — do not pass them silently.
    - Stop — do not loop further
 
 **If no issues are found:**
-- Write `0` to `e:\Saad\shopify\.omc\plans\VERIFY_ATTEMPTS` (reset for next run)
+- Write `0` to `e:\Saad\shopify\.omc\plans\VERIFY_ATTEMPTS-<sessionId>` (reset for next run)
 - Output: `"✓ Verification passed. All plan items implemented correctly."`
 
 ---
